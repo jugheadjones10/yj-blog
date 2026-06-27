@@ -1,0 +1,113 @@
+/* =========================================================================
+   Project custom styles.
+   This file lives in the project (not the theme) and is loaded AFTER the
+   theme's main.css, so anything here overrides the theme. Keeping all
+   customizations here means the shibui theme submodule stays untouched.
+   ========================================================================= */
+
+/* ---- Typography overrides ---- */
+:root {
+  --font-family-base: "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, serif;
+  --font-size-base: 1.125rem;
+  --font-size-small: 0.95rem;
+  --font-size-code: 1rem;
+}
+
+/* Use the serif base font for body text (theme defaults to monospace) */
+body {
+  font-family: var(--font-family-base);
+}
+
+/* Theme styles links as inline-block with a negative margin tuned for a
+   monospace font, which eats the space before links. Reset to plain inline. */
+a {
+  display: inline;
+  margin-left: 0;
+  white-space: normal;
+}
+
+/* Match these UI bits to the serif base font */
+.time-list__date,
+.archive-item time,
+.terminal-nav {
+  font-family: var(--font-family-base);
+}
+
+/* Menu placed at the top of the page: drop the theme's bottom-divider border */
+.terminal-nav--top {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ---- Profile picture on the home page ---- */
+.profile-pic {
+  float: left;
+  width: 150px;
+  height: 150px;
+  border-radius: 0;
+  object-fit: cover;
+  /* override the global <img> figure styling */
+  display: block;
+  padding: 0;
+  margin: var(--spacing-sm) var(--spacing-md) var(--spacing-sm) 0;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 2px 0 var(--color-border);
+}
+
+/* align the first paragraph's top with the image top */
+.profile-pic + p {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .profile-pic {
+    float: none;
+    margin: 0 auto var(--spacing-md);
+  }
+}
+
+/* ---- Enhanced Table of Contents Styling ---- */
+.toc {
+  position: relative;
+}
+
+.toc-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.toc-title::before {
+  flex-shrink: 0;
+}
+
+/* Visual indicator for TOC depth levels */
+.toc-content ol ol {
+  opacity: 0.85;
+}
+
+.toc-content ol ol ol {
+  opacity: 0.7;
+}
+
+/* Smooth transitions for links in TOC */
+.toc-content a {
+  position: relative;
+}
+
+.toc-content a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-text-primary);
+  transition: width 0.2s ease-in-out;
+}
+
+.toc-content a:hover::after {
+  width: 100%;
+}

@@ -1,0 +1,22 @@
+baseURL: 'https://youngjin.vercel.app/'
+locale: 'en-us'
+title: 'Kim Young Jin'
+theme: 'shibui'
+
+caches:
+  images:
+    dir: ':cacheDir/images'
+
+params:
+  author:
+    name: 'Kim Young Jin'
+    email: 'kimyoungjin1001@gmail.com'
+
+menu:
+  main:
+    - name: 'Posts'
+      url: '/posts/'
+      weight: 1
+    - name: 'Quotes'
+      url: '/quotes/'
+      weight: 2

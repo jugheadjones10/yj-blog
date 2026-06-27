@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <img
+    class="profile-pic"
+    src="{{ "images/profile.png" | relURL }}"
+    alt="{{ .Title }}"
+    width="140"
+    height="140"
+  />
+  {{ .Content }}
+{{ end }}
