@@ -61,10 +61,63 @@ a {
   margin-top: 0;
 }
 
+/* ---- Short-form thoughts ---- */
+.thoughts-panel {
+  clear: both;
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.thoughts-panel__header,
+.thought__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.thoughts-panel__header h2 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.thoughts-panel__header > a,
+.thought__permalink {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.thought {
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.thought__title {
+  margin: 0;
+}
+
+.thought__content > :first-child {
+  margin-top: var(--spacing-sm);
+}
+
+.thought__content > :last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 600px) {
   .profile-pic {
     float: none;
     margin: 0 auto var(--spacing-md);
+  }
+
+  .thought__header {
+    display: block;
+  }
+
+  .thought__permalink {
+    display: inline-block;
+    margin-top: var(--spacing-xs);
   }
 }
 
@@ -110,4 +163,9 @@ a {
 
 .toc-content a:hover::after {
   width: 100%;
+}
+
+/* Preserve single line breaks in verse / manifesto text */
+.verse p {
+  white-space: pre-line;
 }

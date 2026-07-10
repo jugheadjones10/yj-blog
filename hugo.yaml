@@ -17,6 +17,12 @@ menu:
     - name: 'Posts'
       url: '/posts/'
       weight: 1
+    - name: 'Thoughts'
+      url: '/thoughts/'
+      weight: 2
     - name: 'Quotes'
       url: '/quotes/'
-      weight: 2
+      weight: 3
+    - name: 'Manifesto'
+      url: '/manifesto/'
+      weight: 4

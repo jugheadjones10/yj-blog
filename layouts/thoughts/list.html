@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+
+  <div class="thoughts-feed">
+    {{ range .Pages.ByDate.Reverse }}
+      {{ partial "thought.html" (dict "page" . "headingLevel" 2) }}
+    {{ end }}
+  </div>
+{{ end }}

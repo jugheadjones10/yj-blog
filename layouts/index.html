@@ -7,4 +7,19 @@
     height="140"
   />
   {{ .Content }}
+
+  {{ $thoughts := where site.RegularPages "Section" "thoughts" }}
+  {{ with $thoughts.ByDate.Reverse }}
+    <section class="thoughts-panel" aria-labelledby="recent-thoughts-title">
+      <div class="thoughts-panel__header">
+        <h2 id="recent-thoughts-title" class="manual-number">Thoughts</h2>
+        <a href="{{ "thoughts/" | relURL }}">All thoughts&nbsp;→</a>
+      </div>
+      <div class="thoughts-feed">
+        {{ range first 5 . }}
+          {{ partial "thought.html" (dict "page" . "headingLevel" 3) }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
 {{ end }}
